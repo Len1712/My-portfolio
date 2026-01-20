@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soeng Soksreylen's Portfolio</title>
+  <style>
+   /* ====== Brand Palette ====== */
+:root {
+ --metfone-pink: #F8B6B6;   /* Light pink tone */
+--metfone-red:  #E30613;   /* Vivid Metfone red */
+}
+
+
+
+
+/* ====== Base ====== */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-dark);
+  background: var(--bg-light);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ====== Header / Nav ====== */
+header {
+  background: linear-gradient(to right, var(--metfone-pink), var(--metfone-red));
+}
+
+.nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.menu {
+  display: flex;
+  gap: 22px;
+}
+.menu a {
+  color: #FFFFFF; /* white text */
+}
+
+.brand {
+  color: #FFFFFF; /* white brand name */
+}
+
+.menu a:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+/* ====== Hero ====== */
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr; /* ✅ Text left, image right */
+  gap: 32px;
+  align-items: center;
+}
+
+
+.hero__image {
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  max-width: 100%;
+}
+
+
+.hero {
+  background: linear-gradient(to right, var(--metfone-pink), var(--metfone-red));
+  color: var(--text-light);   /* ✅ makes all text inside white */
+  padding: 80px 20px;
+}
+
+
+
+.hero h1,
+.hero p {
+  color: #FFFFFF;
+}
+
+.hero p {
+  margin: 0 0 24px;
+  font-size: clamp(16px, 2.5vw, 18px);
+  opacity: 0.9;
+}
+.cta:hover {
+  background: linear-gradient(to right, var(--metfone-pink), var(--metfone-red));
+  box-shadow: 0 12px 28px rgba(227,6,19,0.35);
+}
+
+.cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(33,150,243,0.35); }
+
+.hero__card {
+  background: #ffffff;
+  border: 1px solid var(--gray-300);
+  border-radius: 14px;
+  padding: 18px;
+}
+.hero__card h3 { margin: 0 0 10px; font-size: 16px; color: #4a4a4a; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  color: #333;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+/* ====== Sections ====== */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.section__title {
+  font-size: 22px;
+  margin: 0 0 18px;
+  letter-spacing: 0.2px;
+}
+
+
+.section__desc {
+  margin: 0 0 28px;
+  color: #555;
+}
+
+/* ====== Grid Gallery ====== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: #ffffff;
+  border: 1px solid var(--gray-300);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
+.thumb {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, var(--wing-blue) 0%, var(--wing-green) 100%);
+}
+.card__body { padding: 14px; }
+.card__title { font-weight: 600; margin: 0 0 6px; }
+.card__meta { font-size: 13px; color: #666; }
+
+/* ====== Strategic Marketing (case studies) ====== */
+
+.case {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two equal columns */
+  gap: 24px;
+}
+
+.case__item {
+  background: linear-gradient(to right, var(--metfone-pink), var(--metfone-red));
+  color: #ffffff; /* all text white */
+  border-radius: 14px;
+  padding: 18px;
+  margin: 0 auto 24px;
+  border: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.case__item {
+  background: linear-gradient(to right, var(--metfone-pink), var(--metfone-red));
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 18px;
+  max-width: 540px;
+  margin: 0 auto 24px;
+  border: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.case__item h4,
+.case__item p,
+.case__item blockquote,
+.case__item span,
+.case__item strong,
+.case__item em {
+  color: #ffffff !important;
+  opacity: 1;
+  text-shadow: 0.5px 0.5px 2px rgba(0, 0, 0, 0.3); /* subtle shadow for depth */
+}
+
+
+
+
+.video-row {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap; /* allows wrapping on smaller screens */
+  margin-bottom: 40px;
+}
+
+.video-block {
+  max-width: 520px;
+  flex: 1 1 320px;
+  text-align: center;
+}
+
+.video-compact {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.cta {
+  display: inline-block;
+  background: var(--metfone-red); /* vivid Metfone red */
+  color: #fff;
+  padding: 6px 12px;   /* smaller padding so background hugs text */
+  border-radius: 4px;  /* subtle rounded corners */
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: #b71c1c; /* darker red on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(227,6,19,0.35);
+}
+
+
+
+.case__item h4 { margin: 0 0 8px; }
+.case__item p { margin: 0; color: #555; }
+
+/* ====== Footer ====== */
+footer {
+  background: linear-gradient(to right, var(--wing-green), var(--wing-blue));
+  color: var(--text-light);
+  border-top: 1px solid var(--gray-300);
+  margin-top: 40px;
+}
+
+.footer__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+
+footer {
+  background: linear-gradient(to right, #F8B6B6, #E30613); /* light pink to vivid red */
+  color: #FFFFFF; /* white text */
+  border-top: 1px solid var(--gray-300);
+  margin-top: 40px;
+}
+
+
+.footer__inner,
+.footer__inner a {
+  color: #FFFFFF;
+}
+
+.social { display: flex; gap: 12px; }
+.social a {
+  background: var(--wing-blue);
+  color: var(--text-light);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 900px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .case { grid-template-columns: 1fr; }
+  .menu { gap: 14px; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .footer__inner { grid-template-columns: 1fr; text-align: center; }
+  .menu { display: none; }
+}
+@media (max-width: 700px) {
+  .video-row {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ====== Header / Navigation ====== -->
+  <header>
+    <nav class="nav">
+      <div class="brand">Soeng Soksreylen</div>
+      <div class="menu">
+        <a href="#about">About Me</a>
+		
+        <a href="#showcase">Design Showcase</a>
+        <a href="#motion">Motion & Media</a>
+        <a href="#marketing">Strategic Marketing</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div>
+        <h1>Dear! I'm a Graphic Designer</h1>
+        <p>I craft clean, powerful visuals and digital experiences. Explore selected work across branding, UI and motion.</p>
+        <a class="cta" href="#showcase">View My Work</a>
+      </div>
+	 
+	 <div class="responsive">
+    <div class="gallery">
+      <a target="_blank" href="Images/len.png">
+        <img src="Images/len.png" alt="Web Development">
+      </a>
+    </div>
+  </div>
+	 
+
+  </section>
+
+  <!-- ====== About Me ====== -->
+ <section id="about">
+  <h2 class="section__title">About Me</h2>
+  <p class="section__desc">
+    I am a detail-oriented graphic designer with 3 years of professional experience in design and marketing support. 
+    I collaborate closely with a digital marketing agency, assisting with work planning, coordinating approvals with management, 
+    and refining designs based on feedback to ensure alignment with company goals. 
+    I am committed to quality, teamwork, and continuous improvement.
+  </p>
+
+  </section>
+
+  <!-- ====== Design Showcase (Grid Gallery) ====== -->
+  <section id="showcase">
+    <h2 class="section__title">Design Showcase</h2>
+    <p class="section__desc">Selected projects or click cards to open detailed case studies or full images.</p>
+<div class="grid"> <!-- Project 1 -->
+	
+
+	<article class="card"> 
+		<div class="thumb"> 
+		<img src="Images/D-1.jpg" alt="Brand System — Retail"> </div>
+		<div class="card__body"> <h3 class="card__title">Visual Identity</h3> 
+		<div class="card__meta">Creativity</div> </div>
+	  </article>
+
+
+      <article class="card">
+        <div class="thumb">
+		<img src="Images/D-2.jpg" alt="Brand System — Retail"> </div>
+        <div class="card__body"> <h3 class="card__title">Fintech Interface Design</h3>
+          <div class="card__meta">Sleek, tech-savvy</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+		<img src="Images/D-3.jpg" alt="Brand System — Retail"> </div>
+        <div class="card__body">
+          <h3 class="card__title">Social Media Art Direction</h3>
+          <div class="card__meta">Bold, visual</div>
+        </div>
+      </article>
+	  
+	  
+	  <article class="card"> 
+		<div class="thumb"> 
+		<img src="Images/A2.jpg" alt="Brand System — Retail"> </div>
+		<div class="card__body"> <h3 class="card__title">Brand Identity</h3> 
+		<div class="card__meta">Evokes dynamic branding and packaging design</div> </div>
+	  </article>
+
+
+      <article class="card">
+        <div class="thumb">
+		<img src="Images/R1.jpg" alt="Brand System — Retail"> </div>
+        <div class="card__body"> <h3 class="card__title">Interfaces with Intuition</h3>
+          <div class="card__meta">Suggests smart, user-centered digital design</div>
+        </div>
+      </article>
+
+       <article class="card">
+        <div class="thumb">
+		<img src="Images/Y4.png" alt="Brand System — Retail"> </div>
+        <div class="card__body">
+          <h3 class="card__title">Stories That Spark</h3>
+          <div class="card__meta">Captures the energy of visual campaigns and motion posts</div>
+        </div>
+      </article>
+	
+  </section>
+
+ <section id="motion">
+  <h2 class="section__title">Motion & Media</h2>
+  <p class="section__desc">Short reels or GIFs—embed videos or Lottie animations here.</p>
+
+ 
+
+  <div class="video-row">
+    <div class="video-block">
+      <h4>Drink Promotion</h4>
+      <video class="video-compact" autoplay muted loop playsinline>
+        <source src="videos/myvideo.mp4/drink.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="video-block">
+      <h4>Halloween Promotion</h4>
+      <video class="video-compact" autoplay muted loop playsinline>
+        <source src="videos/myvideo.mp4/halloween.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="video-block">
+      <h4>Lunch Set</h4>
+      <video class="video-compact" autoplay muted loop playsinline>
+        <source src="videos/myvideo.mp4/lunch-set.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- ====== Strategic Marketing (Case Studies) ====== -->
+  <section id="marketing">
+    <h2 class="section__title">Strategic Marketing</h2>
+    <p class="section__desc">Design that drives outcomes, brief problem, approach and measurable results.</p>
+
+    <div class="case">
+      <div class="case__item">
+        <h4>Strategic Design for Modern Marketing</h4>
+        <p>Design isn’t decoration, it’s direction. Every visual choice supports a goal, every layout drives action. From campaign strategy to brand systems, I design with intent, shaped by real marketing insight.</p>
+      </div>
+      <div class="case__item">
+        <h4>Design Backed by Real Marketing Insight</h4>
+        <p>“I design with strategy in mind. Beyond visuals, I’ve learned the language of marketing, media planning, boosting, captions and campaign calendars. Working alongside agency teams has taught me how design fuels performance. Hire me and you don’t just get a designer but you gain a creative partner who understands how to make brands grow.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <div class="footer__inner">
+      <div>
+        © <span id="year"></span> Soeng Soksreylen — Phnom Penh & Cambodia
+      </div>
+      <div class="social">
+        <a href="mailto:soengsoksreylen999@gmail.com">Email</a>
+       <a href="https://t.me/Malen1712" target="_blank">Telegram</a>
+
+        <a href="https://www.facebook.com/share/1CMQc7vZbx/" aria-label="Facebook">Facebook</a>
+      <a href="tel:0964590308" class="cta">Call Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Auto-update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
